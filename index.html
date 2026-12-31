@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027, Rafika ❤️</title>
+<meta name="claude:search" content="Website hadiah Tahun Baru 2027 untuk Rafika Zahra: galeri foto kenangan, musik, surat cinta, hitung mundur, dan pesan rahasia, bernuansa hitam, emas, dan merah muda.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0710;--ink:#fff6ef;--gold:#e6c57e;--pink:#f5b5c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Jost,sans-serif;overflow-x:hidden;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+body.lock{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+section{min-height:70vh;padding:80px 20px;max-width:1080px;margin:auto;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,5rem)}
+h2{font-size:clamp(2rem,6vw,3.2rem);color:var(--gold);margin-bottom:12px}
+.script{font-family:'Great Vibes',cursive;color:var(--pink);font-size:clamp(2.6rem,11vw,6rem);line-height:1.25;font-weight:400}
+button{font:500 1rem Jost,sans-serif;cursor:pointer;border:1px solid var(--gold);border-radius:99px;padding:14px 30px;background:linear-gradient(120deg,#f8dfa3,#f5b5c8);color:#2a1020;margin-top:28px;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 30px #f5b5c866}
+button:focus-visible,figure:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cover{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#3b1732,var(--bg) 70%);transition:clip-path 1.4s ease,visibility 1.4s;clip-path:circle(150% at 50% 62%)}
+#cover.open{clip-path:circle(0 at 50% 62%);visibility:hidden}
+#cover p{max-width:440px;margin-top:16px;font:italic 1.35rem/1.5 'Cormorant Garamond',serif}
+.year{font:600 clamp(7rem,33vw,19rem)/1 'Cormorant Garamond',serif;background:linear-gradient(100deg,#b98b3e,#fff0c4,#f5b5c8,#e6c57e);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite alternate}
+@keyframes shine{to{background-position:100%}}
+.count{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.count b{display:block;font:600 2.4rem 'Cormorant Garamond',serif;color:var(--gold)}
+#slide{position:relative;width:min(100%,460px);aspect-ratio:3/4;margin:28px auto 0;border:1px solid var(--gold);border-radius:240px 240px 16px 16px;overflow:hidden;background:#000}
+#slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s}
+#slide img.on{opacity:1}
+#cap{font:italic 1.3rem 'Cormorant Garamond',serif;margin-top:14px;min-height:3.4em;max-width:460px}
+#grid{columns:2;column-gap:12px;width:100%;margin-top:36px}
+@media(min-width:760px){#grid{columns:3;column-gap:20px}}
+figure{break-inside:avoid;background:#fffaf4;color:#3a1c2c;padding:8px 8px 10px;margin-bottom:16px;border-radius:4px;cursor:zoom-in;transition:transform .35s}
+figure:nth-child(odd){transform:rotate(-1.3deg)}figure:nth-child(even){transform:rotate(1.2deg)}
+figure:hover{transform:scale(1.03)}
+figure img{width:100%;display:block}
+figcaption{font:italic 1.05rem/1.35 'Cormorant Garamond',serif;padding-top:8px}
+#letter{background:linear-gradient(#fffaf3,#fbe9e9);color:#3a1c2c;max-width:660px;text-align:left;padding:clamp(24px,6vw,56px);border-radius:6px;font:400 1.2rem/1.75 'Cormorant Garamond',serif;box-shadow:0 0 60px #f5b5c844}
+#letter p{margin-bottom:1em}
+#secret{max-width:520px;font:italic 1.7rem/1.45 'Cormorant Garamond',serif;color:var(--pink);opacity:0;transform:scale(.9);transition:1s;margin-top:28px}
+#secret.on{opacity:1;transform:none}
+#box{position:fixed;inset:0;z-index:50;background:#08040af2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+#box.on{display:flex}
+#box img{max-width:100%;max-height:72vh;animation:zoom .5s}
+@keyframes zoom{from{transform:scale(.7);opacity:0}}
+#box p{font:italic 1.25rem 'Cormorant Garamond',serif;margin-top:10px}
+#box button{margin:10px 5px 0;padding:8px 20px}
+#player{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:none;align-items:center;gap:14px;background:#1c0f1fee;border:1px solid var(--gold);border-radius:99px;padding:8px 20px 8px 8px;white-space:nowrap}
+#player button{margin:0;width:44px;height:44px;padding:0}
+.viz{display:flex;gap:3px;align-items:flex-end;height:22px}
+.viz i{width:3px;height:100%;background:var(--pink);transform-origin:bottom;transform:scaleY(.15)}
+.playing .viz i{animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lock">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cover">
+  <h1>Happy New Year 2027,</h1>
+  <div class="script">My Love ❤️</div>
+  <p>Untuk seseorang yang selalu punya tempat spesial di hatiku, Rafika Zahra.</p>
+  <button id="openBtn">Buka Hadiahmu ❤️</button>
+</div>
+
+<main>
+<section>
+  <div class="year">2027</div>
+  <h2>365 New Days, 365 New Chances, and More Memories With You</h2>
+  <div class="count" id="count" aria-live="polite"></div>
+  <button data-go="#galeri">Lihat kenangan kita</button>
+</section>
+
+<section id="galeri">
+  <h2>Cerita kita, satu per satu</h2>
+  <div id="slide"></div>
+  <p id="cap"></p>
+  <div id="grid"></div>
+</section>
+
+<section>
+  <h2>Surat untukmu</h2>
+  <article id="letter">
+    <p>Untuk Rafika Zahra,</p>
+    <p>Selamat Tahun Baru 2027, sayangku. ❤️</p>
+    <p>Terima kasih sudah menjadi bagian dari perjalanan hidupku. Aku mungkin bukan seseorang yang sempurna, tetapi aku selalu ingin menjadi seseorang yang bisa membuatmu bahagia.</p>
+    <p>Di tahun yang baru ini, aku berharap kita bisa melewati lebih banyak cerita bersama. Semoga semua impianmu tercapai, segala urusanmu dipermudah, dan kebahagiaan selalu menyertaimu.</p>
+    <p>Aku tidak tahu bagaimana perjalanan kita ke depannya, tetapi satu hal yang aku inginkan adalah tetap bisa melihat senyummu, mendengar ceritamu, dan menciptakan lebih banyak kenangan bersamamu.</p>
+    <p>Terima kasih sudah hadir dalam hidupku, Rafika. Semoga 2027 menjadi tahun yang lebih indah untuk kita berdua.</p>
+    <p>I love you, more than words can say. ❤️</p>
+    <p>With love, for my favorite person.</p>
+  </article>
+</section>
+
+<section>
+  <h2>Ada satu hal lagi</h2>
+  <button id="secretBtn">Buka pesan rahasia 💌</button>
+  <p id="secret" aria-live="polite"></p>
+</section>
+
+<section>
+  <div class="script">Forever With You,<br>Rafika Zahra ❤️</div>
+  <button id="again">Rayakan lagi 🎆</button>
+</section>
+</main>
+
+<div id="box" role="dialog" aria-label="Foto diperbesar">
+  <img id="big" alt=""><p id="bigcap"></p>
+  <div><button id="prev">Sebelumnya</button><button id="close">Tutup</button><button id="next">Berikutnya</button></div>
+</div>
+
+<div id="player">
+  <button id="play" aria-label="Putar atau jeda musik">▶</button>
+  <span>Lagu untukmu</span>
+  <div class="viz"><i></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.35s"></i></div>
+</div>
+<audio id="song" src="lagu.mp3" loop preload="auto"></audio>
+
+<script>
+const $=s=>document.querySelector(s);
+// Urutan tampil: [nomor foto, caption]
+const P=[
+[14,"Di tengah ramainya kampus, mataku tetap mencarimu."],
+[16,"Gayamu selalu berhasil membuatku gemas."],
+[10,"Capek pun terasa ringan kalau ada kedipanmu."],
+[1,"Dua sertifikat, satu tim favoritku."],
+[2,"Bangga bisa bertumbuh bersamamu."],
+[13,"Tatapan sederhana yang ingin selalu kusimpan."],
+[9,"Bersandar sedekat ini, rasanya seperti pulang."],
+[4,"Koboi boleh dua, hatiku cuma satu."],
+[17,"Air terjunnya indah, tapi kamu lebih menenangkan."],
+[15,"Senyummu secerah pagi itu."],
+[18,"Satu kedipan, dan aku jatuh cinta lagi."],
+[7,"Sejauh apa pun jalannya, aku mau melangkah bersamamu."],
+[12,"Pantulan yang paling aku suka: kita."],
+[3,"Menjelajah cerita lama sambil membuat cerita baru."],
+[5,"Wajah lucumu adalah hadiah terbaikku."],
+[8,"Di depan cermin, aku melihat bahagiaku."],
+[11,"Cemberutmu saja masih bikin aku sayang."],
+[6,"Malam boleh gelap, ada kamu yang membuatnya hangat."]];
+const src=i=>`foto${String(P[i][0]).padStart(2,'0')}.jpg`;
+
+P.forEach(([,c],i)=>{
+  const f=document.createElement('figure');f.tabIndex=0;
+  f.innerHTML=`<img src="${src(i)}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption>`;
+  f.onclick=()=>show(i);f.onkeydown=e=>{if(e.key==='Enter')show(i)};
+  $('#grid').append(f);
+});
+
+let s=0;const a=new Image(),b=new Image();a.alt=b.alt="Foto kenangan";$('#slide').append(a,b);
+let front=a;
+function slide(){front.classList.remove('on');front=front===a?b:a;front.src=src(s);front.classList.add('on');$('#cap').textContent=P[s][1];s=(s+1)%P.length}
+slide();setInterval(slide,4000);
+
+let cur=0;
+function show(i){cur=(i+P.length)%P.length;const g=$('#big');g.style.animation='none';g.offsetWidth;g.style.animation='';g.src=src(cur);g.alt=$('#bigcap').textContent=P[cur][1];$('#box').classList.add('on')}
+const shut=()=>$('#box').classList.remove('on');
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);$('#close').onclick=shut;
+onkeydown=e=>{if(!$('#box').classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)};
+
+const song=$('#song'),pl=$('#player');
+const play=()=>song.play().catch(()=>{});
+song.onplay=()=>{pl.classList.add('playing');$('#play').textContent='❚❚'};
+song.onpause=()=>{pl.classList.remove('playing');$('#play').textContent='▶'};
+$('#play').onclick=()=>song.paused?play():song.pause();
+
+$('#openBtn').onclick=()=>{play();$('#cover').classList.add('open');document.body.classList.remove('lock');pl.style.display='flex';scrollTo(0,0);party(5)};
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>$(x.dataset.go).scrollIntoView());
+$('#secretBtn').onclick=()=>{$('#secret').textContent="“Aku berharap nama kita masih menjadi bagian dari cerita indah di tahun-tahun berikutnya.”";$('#secret').classList.add('on');for(let i=0;i<30;i++)heart(Math.random()*W,H+Math.random()*200)};
+$('#again').onclick=()=>party(7);
+
+const target=new Date(2027,0,1);
+function tick(){
+  let d=Math.floor((target-Date.now())/1000);
+  if(d<=0){$('#count').innerHTML='<p>Selamat datang 2027, sayang. Tahun baru kita sudah dimulai ✨</p>';return}
+  $('#count').innerHTML=[['hari',d/86400|0],['jam',d/3600%24|0],['menit',d/60%60|0],['detik',d%60]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+  setTimeout(tick,1000);
+}
+tick();
+
+const cv=$('#fx'),x=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,parts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+const stars=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*6]);
+const colors=['#e6c57e','#f5b5c8','#fff6ef'];
+const pick=()=>colors[Math.random()*3|0];
+function boom(){
+  const px=W*(.15+Math.random()*.7),py=H*(.1+Math.random()*.35),c=pick();
+  for(let i=0;i<40;i++){const g=i/40*6.283,v=1+Math.random()*2.5;parts.push({x:px,y:py,vx:Math.cos(g)*v,vy:Math.sin(g)*v,g:.025,l:70,c,t:0})}
+}
+function heart(px,py){parts.push({x:px,y:py,vx:Math.random()-.5,vy:-1-Math.random()*1.5,g:0,l:260,c:'#f5b5c8',t:1})}
+function confetti(){for(let i=0;i<70;i++)parts.push({x:Math.random()*W,y:-Math.random()*H*.4,vx:Math.random()*2-1,vy:1+Math.random()*2,g:.01,l:220,c:pick(),t:2})}
+function party(n){if(calm)return;confetti();for(let i=0;i<n;i++)setTimeout(boom,i*450)}
+function draw(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle='#fff1cf';
+  for(const [a,b,p] of stars){x.globalAlpha=calm?.4:.15+.4*Math.abs(Math.sin(t/900+p));x.fillRect(a*W,b*H,2,2)}
+  parts=parts.filter(p=>p.l-->0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;x.globalAlpha=Math.min(1,p.l/50)*.85;x.fillStyle=p.c;
+    if(p.t===1){x.font='18px serif';x.fillText('♥',p.x,p.y)}
+    else if(p.t===2)x.fillRect(p.x,p.y,6,4+3*Math.sin(p.l/6));
+    else x.fillRect(p.x,p.y,3,3);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+if(!calm){setInterval(()=>{if(!document.hidden)heart(Math.random()*W,H+10)},1400);setInterval(()=>{if(!document.hidden&&scrollY<H)boom()},2600)}
+</script>
+</body>
+</html>
